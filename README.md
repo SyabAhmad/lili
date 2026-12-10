@@ -3,6 +3,9 @@
 A quiet Next.js site for Lili's poems, quotes, short stories and novels.
 Paper-and-ink design, large serif type, a proper reading view — nothing loud.
 
+Fonts (Cormorant Garamond, Lora, Inter) are self-hosted in `app/fonts/`
+under the SIL Open Font License, so builds never depend on Google Fonts.
+
 ## Run it
 
 ```bash
