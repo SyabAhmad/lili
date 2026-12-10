@@ -313,6 +313,47 @@ html.night .theme-dot{background:var(--ink)}
 .tree-photo-back{animation-delay:.3s}
 @keyframes photoIn{from{opacity:0;transform:translateY(12px) scale(1.03)}to{opacity:1;transform:none}}
 
+/* Splash intro */
+.splash{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,var(--paper-2),transparent),var(--paper);
+  transition:opacity .85s cubic-bezier(.22,1,.36,1),visibility .85s;
+}
+.splash.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.splash-name{font-family:var(--serif-d);font-weight:300;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.04;letter-spacing:.01em}
+.splash-name span{display:block;animation:fadeUp 1s cubic-bezier(.22,1,.36,1) backwards}
+.splash-name span:first-child{font-style:italic}
+.splash-name span:last-child{animation-delay:.15s}
+.splash-line{display:block;width:1px;height:40px;background:var(--accent-soft);margin:1.5rem auto 0;animation:drip 2s ease-in-out infinite;transform-origin:top}
+
+/* Lili's desk (/admin) */
+.admin-page{min-height:100dvh;display:flex;flex-direction:column;background:var(--paper)}
+.admin-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem clamp(1rem,3vw,2rem);border-bottom:1px solid var(--line)}
+.brand-admin{font-family:var(--serif-d);font-size:22px;letter-spacing:.02em;text-decoration:none}
+.admin-main{flex:1;display:grid;place-items:center;padding:clamp(1.5rem,6vh,4rem) 1.25rem}
+.admin-card{width:min(620px,100%);border:1px solid var(--line);background:var(--card);padding:clamp(1.4rem,4vw,2.6rem);position:relative}
+.admin-card::before{content:"";position:absolute;inset:7px;border:1px solid var(--line);pointer-events:none}
+.admin-title{font-family:var(--serif-d);font-weight:400;font-size:clamp(1.9rem,4vw,2.5rem);line-height:1.1;margin:.4rem 0 .7rem}
+.admin-hint{color:var(--muted);font-size:15.5px;margin-bottom:1.3rem}
+.admin-form{display:flex;flex-direction:column;gap:.9rem;position:relative}
+.admin-form .btn{align-self:flex-start}
+.admin-label{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-soft)}
+.admin-input{
+  font-family:var(--serif);font-size:16.5px;padding:.55rem .75rem;width:100%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);outline:none;
+  transition:border-color .35s cubic-bezier(.22,1,.36,1);
+}
+.admin-input:focus{border-color:var(--accent)}
+textarea.admin-input{line-height:1.7;resize:vertical;min-height:220px}
+.admin-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.admin-field{display:flex;flex-direction:column;gap:.35rem}
+.admin-error{color:var(--accent);font-style:italic;font-size:15.5px}
+.admin-success{color:var(--ink);border-left:2px solid var(--accent-soft);padding-left:.8rem;font-style:italic;font-size:15.5px}
+.admin-success a{color:var(--accent)}
+.admin-note{font-size:14px;color:var(--muted);font-style:italic}
+.admin-note code{font-family:var(--sans);font-size:12px}
+@media (max-width:520px){.admin-row{grid-template-columns:1fr}}
+
 .toast{
   position:fixed;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--paper);
   font-family:var(--sans);font-size:13px;letter-spacing:.06em;padding:.85rem 1.6rem;border-radius:2px;box-shadow:var(--shadow);

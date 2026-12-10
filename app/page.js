@@ -3,8 +3,17 @@ import CarryLine from "../components/CarryLine";
 import ThemeToggle from "../components/ThemeToggle";
 import LettersForm from "../components/LettersForm";
 import Petals from "../components/Petals";
+import SplashIntro from "../components/SplashIntro";
+import { getAllWorks } from "../lib/works";
+import { EXTRA_CARRY_LINES } from "../lib/carry";
 
 export default function Home() {
+  const works = getAllWorks();
+  const carryLines = [
+    ...works.filter((w) => w.type === "quote").map((w) => w.body[0]),
+    ...EXTRA_CARRY_LINES,
+  ];
+
   return (
     <>
       <header className="site-header">
@@ -20,6 +29,8 @@ export default function Home() {
         </nav>
         <ThemeToggle />
       </header>
+
+      <SplashIntro />
 
       <main id="top">
         {/* HERO */}
@@ -63,13 +74,13 @@ export default function Home() {
               Choose a piece to read it in full.
             </p>
           </div>
-          <WorksExplorer />
+          <WorksExplorer works={works} />
         </section>
 
         {/* A LINE TO CARRY */}
         <section id="line" className="section line-section">
           <p className="section-eyebrow">For the walk home</p>
-          <CarryLine />
+          <CarryLine lines={carryLines} />
         </section>
 
         {/* ABOUT */}

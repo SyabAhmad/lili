@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { WORKS, TYPE_LABEL, ROMAN } from "../lib/works";
+import { TYPE_LABEL, ROMAN } from "../lib/labels";
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -12,7 +12,7 @@ const FILTERS = [
   { key: "fav", label: "Kept by you" },
 ];
 
-export default function WorksExplorer() {
+export default function WorksExplorer({ works }) {
   const router = useRouter();
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
@@ -33,7 +33,7 @@ export default function WorksExplorer() {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return WORKS.filter((w) => {
+    return works.filter((w) => {
       const ok =
         filter === "all" ? true :
         filter === "fav" ? kept.includes(w.id) :
@@ -42,7 +42,7 @@ export default function WorksExplorer() {
       if (!q) return true;
       return `${w.title} ${w.excerpt} ${w.body.join(" ")}`.toLowerCase().includes(q);
     });
-  }, [filter, query, kept]);
+  }, [filter, query, kept, works]);
 
   function toggleKept(id) {
     setKept((prevKept) => {
@@ -88,7 +88,7 @@ export default function WorksExplorer() {
 
       <div className="works-grid">
         {visible.map((w) => {
-          const num = WORKS.indexOf(w);
+          const num = works.indexOf(w);
           const fav = kept.includes(w.id);
           return (
             <article

@@ -3,21 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { TYPE_LABEL, ROMAN, WORKS } from "../lib/works";
+import { TYPE_LABEL, ROMAN } from "../lib/labels";
 import CherryTree from "./CherryTree";
 
 /**
  * A poem's own page: cherry tree on the left, the writing on the right
  * in a bordered letter frame. Opened from the collection cards.
  */
-export default function ReaderPage({ work, prev, next }) {
+export default function ReaderPage({ work, prev, next, num }) {
   const router = useRouter();
   const poemRef = useRef(null);
   const [kept, setKept] = useState([]);
   const [fontScale, setFontScale] = useState(1);
   const [toastMsg, setToastMsg] = useState("");
 
-  const num = WORKS.findIndex((w) => w.id === work.id);
   const isKept = kept.includes(work.id);
 
   useEffect(() => {
@@ -82,7 +81,7 @@ export default function ReaderPage({ work, prev, next }) {
           ← All writing
         </Link>
         <span className="reader-meta">
-          No. {ROMAN[num] || num + 1} · {work.year}
+          No. {ROMAN[num - 1] || num} · {work.year}
         </span>
         <div className="reader-tools">
           <button
