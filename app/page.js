@@ -25,7 +25,10 @@ export default function Home() {
         {/* HERO */}
         <section className="hero">
           <Petals count={12} />
-          <h1 className="hero-name">Lili</h1>
+          <h1 className="hero-name">
+            <span>Lili&rsquo;s</span>
+            <span>Notebook</span>
+          </h1>
           <p className="hero-line">
             <em>
               &ldquo;I write what the heart says quietly,

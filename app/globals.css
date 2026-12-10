@@ -73,10 +73,11 @@ html.night .theme-dot{background:var(--ink)}
   font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);
 }
 .hero-name{
-  font-family:var(--serif-d);font-weight:300;font-size:clamp(3.6rem,10.5vw,6.5rem);line-height:.95;
+  font-family:var(--serif-d);font-weight:300;font-size:clamp(3.2rem,9vw,5.6rem);line-height:1.02;
   letter-spacing:.01em;margin:.35rem 0 .8rem;
 }
-.hero-name::first-letter{font-style:italic}
+.hero-name span{display:block}
+.hero-name span:first-child{font-style:italic}
 .hero-line{font-family:var(--serif-d);font-size:clamp(1.12rem,2.2vw,1.5rem);line-height:1.35;color:var(--ink-soft);font-weight:400}
 .hero-sub{margin-top:.9rem;color:var(--muted);font-size:16px}
 .hero-actions{margin-top:1.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
